@@ -1,3 +1,36 @@
-<h1>{{ title }}</h1>
-<button (click)="rename()">Rename</button>
-<button  (click)="delete()">Delete</button>
+<header>
+
+  <h1>{{ title }}</h1>
+
+  <button (click)="rename()">
+    Rename
+  </button>
+
+  <button (click)="delete()">
+    Delete
+  </button>
+
+  <hr>
+
+  <div class="task-summary">
+
+    <h3>Résumé des tâches</h3>
+
+    <p>
+      Total des tâches :
+      {{ taskService.totalTasks() }}
+    </p>
+
+    <p>
+      Tâches terminées :
+      {{ taskService.completedCount() }}
+    </p>
+
+    <p>
+      Tâches restantes :
+      {{ taskService.remainingCount() }}
+    </p>
+
+  </div>
+
+</header>

@@ -28,13 +28,14 @@ export class TaskList {
   addTask() {
   const title = this.newTask().trim();
 
-  if (title) {
-    const nom = this.new();
-    
-    this.tasks.update(tasks => [ ...tasks,{ id: 1, title, completed: false }]);
+  if (!title) return;
 
-    this.newTask.set('');
-  }
+  this.tasks.update(tasks => [
+    ...tasks,
+    { id: Date.now(), title, completed: false }
+  ]);
+
+  this.newTask.set('');
 }
 
   completedCount = computed(() =>

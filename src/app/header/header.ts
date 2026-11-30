@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TaskService } from '../services/task';
 
 @Component({
   selector: 'app-header',
@@ -7,12 +8,19 @@ import { Component } from '@angular/core';
   styleUrl: './header.scss',
 })
 export class Header {
+
   title = 'Task Manager';
+
   canDelete = false;
-  rename(){
+
+  // Injection du service
+  taskService = inject(TaskService);
+
+  rename() {
     this.title = 'Mes taches';
   }
-  delete(){
-    this.title= '';
+
+  delete() {
+    this.title = '';
   }
 }
